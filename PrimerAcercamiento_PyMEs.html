@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProudEducator Pro — Tu Negocio en Digital</title>
+<style>
+
+/* ======= TOKENS ======= */
+:root {
+  --navy:     #1B2A4A;
+  --navy2:    #243459;
+  --gold:     #B8923D;
+  --gold-lt:  #F3E9D2;
+  --gold-br:  #D4A843;
+  --teal:     #2E6B6B;
+  --teal-lt:  #E4F0F0;
+  --teal-br:  #3D9696;
+  --cream:    #FAF6EE;
+  --ink:      #1E1E24;
+  --muted:    #6B6F7A;
+  --rule:     #E2DDD5;
+  --white:    #FFFFFF;
+  --green:    #1E6B45;
+  --green-lt: #E6F4EC;
+  --red:      #B03030;
+  --red-lt:   #FDF0EE;
+}
+
+/* ======= RESET ======= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: #EDEAE3;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ======= SHELL ======= */
+.doc {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 0 60px rgba(27,42,74,0.12);
+}
+
+/* ======= HERO ======= */
+.hero {
+  background: var(--navy);
+  padding: 52px 52px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -40px; bottom: -60px;
+  width: 260px; height: 260px;
+  border: 2px solid rgba(184,146,61,0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.hero-brand .dot {
+  width: 8px; height: 8px;
+  background: var(--gold); border-radius: 50%;
+}
+.hero-brand span {
+  font-size: 12px; letter-spacing: 2.5px;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--gold);
+}
+.hero h1 {
+  font-size: 36px; font-weight: 800;
+  color: var(--white); line-height: 1.15;
+  margin-bottom: 16px;
+  max-width: 580px;
+}
+.hero h1 em { font-style: normal; color: var(--gold-br); }
+.hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.68);
+  max-width: 520px; line-height: 1.65;
+  margin-bottom: 32px;
+}
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.chip {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.82);
+  font-size: 12.5px; font-weight: 600;
+  padding: 6px 16px; border-radius: 20px;
+}
+
+/* ======= ALERT BAR ======= */
+.alert-bar {
+  background: var(--gold-lt);
+  border-bottom: 3px solid var(--gold);
+  padding: 18px 52px;
+  display: flex; align-items: center; gap: 14px;
+}
+.alert-bar .ab-icon { font-size: 22px; flex-shrink: 0; }
+.alert-bar p {
+  font-size: 15px; color: var(--navy); margin: 0;
+  line-height: 1.55;
+}
+.alert-bar p strong { color: var(--gold); }
+
+/* ======= SECTIONS ======= */
+.sec { padding: 52px 52px 0; }
+.sec:last-of-type { padding-bottom: 60px; }
+
+.sec-eye {
+  font-size: 11px; letter-spacing: 2.5px;
+  text-transform: uppercase; font-weight: 700;
+  color: var(--teal); margin-bottom: 8px;
+}
+.sec h2 {
+  font-size: 26px; font-weight: 800;
+  color: var(--navy); margin-bottom: 10px;
+  line-height: 1.2;
+}
+.sec .sec-intro {
+  font-size: 16px; color: var(--muted);
+  max-width: 620px; line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* ======= PROBLEM STRIP ======= */
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.prob-card {
+  background: var(--red-lt);
+  border: 1px solid #F0D0CC;
+  border-left: 4px solid var(--red);
+  border-radius: 4px;
+  padding: 18px 20px;
+}
+.prob-card .pc-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+.prob-card p { font-size: 14.5px; color: #5A1A1A; line-height: 1.6; margin: 0; }
+.prob-card p strong { color: var(--red); }
+
+/* ======= RUTA DE PASOS ======= */
+.ruta { margin: 0; }
+.paso {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0;
+  position: relative;
+}
+.paso::before {
+  content: '';
+  position: absolute;
+  left: 35px; top: 68px;
+  width: 2px; bottom: 0;
+  background: var(--rule);
+  z-index: 0;
+}
+.paso:last-child::before { display: none; }
+
+.paso-left {
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding-top: 24px;
+  position: relative; z-index: 1;
+}
+.paso-num {
+  width: 44px; height: 44px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 800; color: var(--gold);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px var(--white), 0 0 0 6px rgba(27,42,74,0.12);
+}
+
+.paso-right {
+  padding: 20px 0 40px 24px;
+}
+.paso-tag {
+  display: inline-block;
+  font-size: 10px; letter-spacing: 2px; font-weight: 700;
+  text-transform: uppercase; color: var(--teal);
+  background: var(--teal-lt); padding: 3px 10px;
+  border-radius: 2px; margin-bottom: 10px;
+}
+.paso-right h3 {
+  font-size: 20px; font-weight: 800;
+  color: var(--navy); margin-bottom: 8px;
+  line-height: 1.25;
+}
+.paso-right .p-desc {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.7; margin-bottom: 16px;
+}
+.paso-box {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 16px 20px;
+}
+.paso-box .pb-label {
+  font-size: 10px; letter-spacing: 2px; font-weight: 700;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px; display: block;
+}
+.item-list { list-style: none; padding: 0; margin: 0; }
+.item-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--ink);
+  margin-bottom: 8px; line-height: 1.55;
+}
+.item-list li:last-child { margin-bottom: 0; }
+.item-list .il-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+/* ======= RESULTADO CARD ======= */
+.resultado {
+  background: var(--green-lt);
+  border: 1px solid #B8DFC8;
+  border-left: 4px solid var(--green);
+  border-radius: 4px; padding: 14px 18px;
+  margin-top: 12px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.resultado .r-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.resultado p { font-size: 13.5px; color: var(--green); margin: 0; font-weight: 600; line-height: 1.55; }
+
+/* ======= PLAN CARDS ======= */
+.planes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+.plan {
+  border: 2px solid var(--rule);
+  border-radius: 6px; overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.plan:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(27,42,74,0.10);
+}
+.plan.featured { border-color: var(--gold); }
+.plan-head {
+  padding: 20px 22px;
+  background: var(--navy);
+}
+.plan.featured .plan-head { background: var(--gold); }
+.plan-head .ph-tag {
+  font-size: 10px; letter-spacing: 2px; font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  display: block; margin-bottom: 4px;
+}
+.plan.featured .plan-head .ph-tag { color: rgba(27,42,74,0.6); }
+.plan-head h4 {
+  font-size: 20px; font-weight: 800; color: var(--white);
+  margin: 0; line-height: 1.2;
+}
+.plan.featured .plan-head h4 { color: var(--navy); }
+.plan-head .ph-sub {
+  font-size: 13px; margin-top: 4px;
+  color: rgba(255,255,255,0.55);
+}
+.plan.featured .plan-head .ph-sub { color: rgba(27,42,74,0.55); }
+.plan-body { padding: 20px 22px; background: var(--white); }
+.plan-body ul { list-style: none; padding: 0; margin: 0 0 16px; }
+.plan-body ul li {
+  font-size: 14px; color: var(--ink);
+  padding: 8px 0; border-bottom: 1px solid var(--rule);
+  display: flex; align-items: flex-start; gap: 8px;
+  line-height: 1.5;
+}
+.plan-body ul li:last-child { border-bottom: none; }
+.plan-body ul li .li-check { color: var(--teal); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.plan-price {
+  text-align: center;
+  padding: 14px;
+  background: var(--cream);
+  border-radius: 3px;
+  font-size: 13px; color: var(--muted);
+}
+.plan-price strong { color: var(--navy); font-size: 15px; display: block; margin-bottom: 2px; }
+
+/* ======= FAQ ======= */
+.faq { margin-top: 28px; }
+.faq-item {
+  border: 1px solid var(--rule);
+  border-radius: 4px; overflow: hidden;
+  margin-bottom: 10px;
+}
+.faq-q {
+  background: var(--cream);
+  padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; gap: 12px;
+}
+.faq-q span {
+  font-size: 15px; font-weight: 700; color: var(--navy);
+  line-height: 1.4;
+}
+.faq-q .fq-arrow {
+  font-size: 18px; color: var(--gold);
+  flex-shrink: 0; transition: transform .2s;
+}
+.faq-item.open .fq-arrow { transform: rotate(180deg); }
+.faq-a {
+  display: none;
+  padding: 16px 20px;
+  font-size: 14.5px; color: var(--muted);
+  line-height: 1.7; background: var(--white);
+  border-top: 1px solid var(--rule);
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ======= DIVIDER ======= */
+.divider {
+  height: 1px; background: var(--rule);
+  margin: 0 52px;
+}
+
+/* ======= CTA STRIP ======= */
+.cta-strip {
+  background: var(--navy);
+  margin: 40px 52px 0;
+  border-radius: 6px;
+  padding: 36px 36px;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.cta-strip h3 {
+  font-size: 20px; font-weight: 800;
+  color: var(--white); margin-bottom: 6px;
+  line-height: 1.3;
+}
+.cta-strip p {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  margin: 0; max-width: 400px; line-height: 1.6;
+}
+.cta-btn {
+  flex-shrink: 0;
+  background: var(--gold); color: var(--navy);
+  font-size: 13px; font-weight: 800;
+  letter-spacing: .5px; text-transform: uppercase;
+  padding: 14px 28px; border-radius: 30px;
+  text-decoration: none; white-space: nowrap;
+  display: inline-block;
+  transition: background .2s;
+}
+.cta-btn:hover { background: var(--gold-br); }
+
+/* ======= FOOTER ======= */
+.foot {
+  background: #0D1A30;
+  padding: 22px 52px;
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 52px;
+}
+.foot .f-brand strong {
+  font-size: 13px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--white);
+}
+.foot .f-brand span {
+  font-size: 11.5px; color: rgba(255,255,255,0.38);
+  font-style: italic; display: block; margin-top: 2px;
+}
+.foot-tag {
+  font-size: 12px; color: var(--gold);
+  font-style: italic; text-align: right;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 640px) {
+  .hero, .sec, .cta-strip, .foot { padding-left: 24px; padding-right: 24px; }
+  .alert-bar { padding-left: 24px; padding-right: 24px; }
+  .divider { margin: 0 24px; }
+  .cta-strip { margin: 40px 24px 0; }
+  .hero h1 { font-size: 26px; }
+  .problem-grid, .planes { grid-template-columns: 1fr; }
+  .paso { grid-template-columns: 54px 1fr; }
+  .sec h2 { font-size: 22px; }
+}
+@media print {
+  body { background: #fff; }
+  .doc { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-brand">
+    <div class="dot"></div>
+    <span>ProudEducator Pro</span>
+  </div>
+  <h1>Su negocio existe.<br>Pero en internet,<br>aún es <em>invisible</em>.</h1>
+  <p class="hero-sub">Le mostramos cómo aparecer, verse profesional y organizarse mejor, paso a paso, sin necesidad de saber de tecnología.</p>
+  <div class="hero-chips">
+    <span class="chip">✦ Redes sociales profesionales</span>
+    <span class="chip">✦ Imagen de marca</span>
+    <span class="chip">✦ Organización de clientes</span>
+    <span class="chip">✦ Primeros pasos con IA</span>
+  </div>
+</header>
+
+<!-- ===== ALERT BAR ===== -->
+<div class="alert-bar">
+  <span class="ab-icon">💡</span>
+  <p>Esta propuesta está pensada para <strong>dueños de negocios que empiezan desde cero en el mundo digital</strong>. Sin tecnicismos, sin pasos complicados. Solo lo que necesita hacer primero.</p>
+</div>
+
+<!-- ===== S1: RECONOCIMIENTO DEL PROBLEMA ===== -->
+<section class="sec">
+  <div class="sec-eye">¿Le suena familiar?</div>
+  <h2>Lo que pasa cuando su negocio no está en digital</h2>
+  <p class="sec-intro">Muchos negocios buenos pierden clientes todos los días, no porque su producto sea malo, sino porque nadie los puede encontrar en internet. Estos son los problemas más comunes:</p>
+
+  <div class="problem-grid">
+    <div class="prob-card">
+      <span class="pc-icon">🔍</span>
+      <p><strong>No aparece cuando buscan</strong> — Un cliente potencial busca lo que usted vende en Google o Instagram y encuentra a su competencia, no a usted.</p>
+    </div>
+    <div class="prob-card">
+      <span class="pc-icon">📱</span>
+      <p><strong>Perfil vacío o mal hecho</strong> — Tiene cuenta en Instagram o Facebook pero está desactualizada, sin foto profesional ni información clara de qué vende.</p>
+    </div>
+    <div class="prob-card">
+      <span class="pc-icon">📒</span>
+      <p><strong>Clientes en una libreta o en la memoria</strong> — No tiene cómo saber cuántos clientes tuvo el mes pasado, quiénes no han regresado, ni a quién hacerle seguimiento.</p>
+    </div>
+    <div class="prob-card">
+      <span class="pc-icon">⏰</span>
+      <p><strong>Todo depende de usted</strong> — Responder mensajes, recordar llamar a un cliente, enviar una cotización: todo pasa solo si usted lo recuerda y tiene tiempo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== S2: LA RUTA ===== -->
+<section class="sec">
+  <div class="sec-eye">El camino a seguir</div>
+  <h2>4 pasos para posicionar su negocio a corto plazo</h2>
+  <p class="sec-intro">No hace falta hacer todo a la vez. Esta es la ruta que seguimos juntos, en orden, para que cada paso construya sobre el anterior.</p>
+
+  <div class="ruta">
+
+    <!-- PASO 1 -->
+    <div class="paso">
+      <div class="paso-left">
+        <div class="paso-num">1</div>
+      </div>
+      <div class="paso-right">
+        <span class="paso-tag">Semana 1 — 2</span>
+        <h3>Su negocio se ve profesional en redes sociales</h3>
+        <p class="p-desc">Antes de publicar cualquier cosa, su perfil tiene que causar buena primera impresión. Un perfil incompleto o poco cuidado hace que la gente se vaya sin seguirlo.</p>
+        <div class="paso-box">
+          <span class="pb-label">Qué hacemos juntos</span>
+          <ul class="item-list">
+            <li><span class="il-icon">🖼</span><span><strong>Foto de perfil y foto de portada</strong> — Le ayudamos a elegir o crear una imagen que represente bien su negocio. No necesita fotógrafo profesional.</span></li>
+            <li><span class="il-icon">✍️</span><span><strong>Descripción clara del negocio</strong> — Redactamos en pocas líneas qué vende, dónde está y cómo contactarlo. Sin frases complicadas.</span></li>
+            <li><span class="il-icon">🔗</span><span><strong>Información de contacto completa</strong> — WhatsApp, dirección, horario y enlace a su catálogo o tienda (si tiene). Todo en un solo lugar.</span></li>
+            <li><span class="il-icon">📌</span><span><strong>Contenido fijo (destacados)</strong> — Tres o cuatro publicaciones fijadas que explican quién es, qué vende y por qué elegirlo a usted y no a otro.</span></li>
+          </ul>
+        </div>
+        <div class="resultado">
+          <span class="r-icon">✅</span>
+          <p>Al terminar este paso, cualquier persona que llegue a su perfil entiende en 10 segundos qué hace su negocio y cómo contactarlo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 2 -->
+    <div class="paso">
+      <div class="paso-left">
+        <div class="paso-num">2</div>
+      </div>
+      <div class="paso-right">
+        <span class="paso-tag">Semana 2 — 3</span>
+        <h3>Su negocio tiene una identidad visual reconocible</h3>
+        <p class="p-desc">Una marca no es solo un logo. Es el conjunto de colores, letra y tono que hace que sus clientes lo reconozcan al instante, aunque no vean su nombre.</p>
+        <div class="paso-box">
+          <span class="pb-label">Qué hacemos juntos</span>
+          <ul class="item-list">
+            <li><span class="il-icon">🎨</span><span><strong>Paleta de colores del negocio</strong> — Elegimos 2 o 3 colores que representen su marca. A partir de ahí, todas sus publicaciones se ven consistentes y profesionales.</span></li>
+            <li><span class="il-icon">🔤</span><span><strong>Tipografía y estilo visual</strong> — Definimos el tipo de letra y el estilo de las imágenes para que todo lo que publique tenga la misma "cara".</span></li>
+            <li><span class="il-icon">🖼</span><span><strong>Plantillas de publicación en Canva</strong> — Le entregamos 5 plantillas listas para usar que usted solo rellena con su contenido. No necesita diseñador.</span></li>
+            <li><span class="il-icon">💬</span><span><strong>Tono de voz del negocio</strong> — Definimos cómo habla su negocio: si es formal o cercano, serio o con humor. Así sus mensajes siempre suenan consistentes.</span></li>
+          </ul>
+        </div>
+        <div class="resultado">
+          <span class="r-icon">✅</span>
+          <p>Al terminar este paso, su negocio se ve tan profesional como el de empresas grandes, con una imagen que genera confianza antes de que el cliente diga una sola palabra.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 3 -->
+    <div class="paso">
+      <div class="paso-left">
+        <div class="paso-num">3</div>
+      </div>
+      <div class="paso-right">
+        <span class="paso-tag">Semana 3 — 4</span>
+        <h3>Sus clientes y proveedores están organizados en un sistema simple</h3>
+        <p class="p-desc">Un CRM suena complicado, pero en realidad es solo una manera organizada de llevar el registro de con quién está hablando, qué necesita y cuándo volver a contactarlo. Lo hacemos con herramientas que ya conoce.</p>
+        <div class="paso-box">
+          <span class="pb-label">Qué hacemos juntos</span>
+          <ul class="item-list">
+            <li><span class="il-icon">📋</span><span><strong>Lista ordenada de clientes y proveedores</strong> — Creamos una hoja simple (en Google Sheets, que es gratis) donde registra nombre, teléfono, qué compró o solicitó, y cuándo contactarlo de nuevo.</span></li>
+            <li><span class="il-icon">🔔</span><span><strong>Recordatorios automáticos</strong> — El sistema le avisa cuándo hacer seguimiento a un cliente, sin que usted tenga que recordarlo. Como tener un asistente, pero gratis.</span></li>
+            <li><span class="il-icon">📊</span><span><strong>Estado de cada cliente o proveedor</strong> — De un vistazo puede ver quién está interesado, quién ya compró, quién no respondió y quién podría volver a comprar pronto.</span></li>
+            <li><span class="il-icon">📱</span><span><strong>Acceso desde su celular</strong> — Todo funciona desde el teléfono. No necesita estar en una computadora para actualizar la información.</span></li>
+          </ul>
+        </div>
+        <div class="resultado">
+          <span class="r-icon">✅</span>
+          <p>Al terminar este paso, ningún cliente potencial se perderá en el olvido. Sabrá exactamente a quién llamar, cuándo llamarlo y qué decirle.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 4 -->
+    <div class="paso">
+      <div class="paso-left">
+        <div class="paso-num">4</div>
+      </div>
+      <div class="paso-right">
+        <span class="paso-tag">Semana 4 — 6</span>
+        <h3>Su negocio empieza a publicar y a responder solo (con su ayuda)</h3>
+        <p class="p-desc">No se trata de publicar todos los días ni de estar pegado al teléfono. Se trata de tener un sistema que funcione con poco tiempo y que con IA le ahorre trabajo.</p>
+        <div class="paso-box">
+          <span class="pb-label">Qué hacemos juntos</span>
+          <ul class="item-list">
+            <li><span class="il-icon">📅</span><span><strong>Plan de contenido del mes</strong> — Le preparamos un calendario simple: qué publicar cada semana, a qué hora y con qué mensaje. Solo tiene que seguirlo.</span></li>
+            <li><span class="il-icon">🤖</span><span><strong>Respuesta automática en WhatsApp</strong> — Cuando alguien le escribe fuera de horario o cuando está ocupado, WhatsApp le responde automáticamente con la información básica del negocio.</span></li>
+            <li><span class="il-icon">✏️</span><span><strong>IA para escribir publicaciones y mensajes</strong> — Le enseñamos a usar una herramienta de inteligencia artificial (gratis) que le ayuda a escribir sus publicaciones de Instagram y mensajes a clientes en minutos, no en horas.</span></li>
+            <li><span class="il-icon">📬</span><span><strong>Mensaje de seguimiento automático post-venta</strong> — Después de que alguien le compra, el sistema le envía un mensaje de agradecimiento automáticamente. Esto solo hace que el cliente quiera volver.</span></li>
+          </ul>
+        </div>
+        <div class="resultado">
+          <span class="r-icon">✅</span>
+          <p>Al terminar este paso, su negocio está presente en digital, organizado, y tiene herramientas simples que le ahorran tiempo todos los días, incluso cuando usted no está disponible.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== S3: PLANES ===== -->
+<section class="sec">
+  <div class="sec-eye">Lo que incluye</div>
+  <h2>Dos opciones para empezar</h2>
+  <p class="sec-intro">No existe una solución igual para todos. Escoja la opción que mejor se adapte al momento actual de su negocio.</p>
+
+  <div class="planes">
+
+    <div class="plan">
+      <div class="plan-head">
+        <span class="ph-tag">Para empezar</span>
+        <h4>Plan Arranque</h4>
+        <span class="ph-sub">Ideal si parte desde cero en digital</span>
+      </div>
+      <div class="plan-body">
+        <ul>
+          <li><span class="li-check">✓</span><span>Perfil profesional en Instagram y/o Facebook configurado desde cero</span></li>
+          <li><span class="li-check">✓</span><span>Identidad visual básica: colores, estilo y 5 plantillas de publicación en Canva</span></li>
+          <li><span class="li-check">✓</span><span>Lista organizada de clientes y proveedores (CRM básico en Google Sheets)</span></li>
+          <li><span class="li-check">✓</span><span>Respuesta automática activada en WhatsApp Business</span></li>
+          <li><span class="li-check">✓</span><span>Plan de contenido para el primer mes (qué publicar y cuándo)</span></li>
+          <li><span class="li-check">✓</span><span>Sesión de formación de 2 horas: cómo usar todo lo que se configuró</span></li>
+          <li><span class="li-check">✓</span><span>30 días de soporte por WhatsApp para dudas y ajustes</span></li>
+        </ul>
+        <div class="plan-price">
+          <strong>A definir según diagnóstico gratuito</strong>
+          Diagnóstico sin costo · Sin compromiso de contratación
+        </div>
+      </div>
+    </div>
+
+    <div class="plan featured">
+      <div class="plan-head">
+        <span class="ph-tag">Para crecer más rápido</span>
+        <h4>Plan Impulso</h4>
+        <span class="ph-sub">Con automatización y seguimiento activo</span>
+      </div>
+      <div class="plan-body">
+        <ul>
+          <li><span class="li-check">✓</span><span>Todo lo incluido en el Plan Arranque</span></li>
+          <li><span class="li-check">✓</span><span>CRM con recordatorios automáticos de seguimiento para clientes y proveedores</span></li>
+          <li><span class="li-check">✓</span><span>Flujo de mensajes automático para cotizaciones y respuestas frecuentes</span></li>
+          <li><span class="li-check">✓</span><span>Mensaje automático de agradecimiento post-venta y solicitud de reseña</span></li>
+          <li><span class="li-check">✓</span><span>Taller práctico de IA: cómo escribir publicaciones y mensajes de venta con ChatGPT</span></li>
+          <li><span class="li-check">✓</span><span>Plan de contenido para 3 meses con banco de ideas para publicaciones</span></li>
+          <li><span class="li-check">✓</span><span>Revisión mensual de resultados durante 3 meses con recomendaciones de ajuste</span></li>
+        </ul>
+        <div class="plan-price">
+          <strong>A definir según diagnóstico gratuito</strong>
+          Diagnóstico sin costo · Sin compromiso de contratación
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider" style="margin-top:52px;"></div>
+
+<!-- ===== S4: FAQ ===== -->
+<section class="sec">
+  <div class="sec-eye">Preguntas frecuentes</div>
+  <h2>Lo que más nos preguntan los dueños de negocios</h2>
+  <p class="sec-intro">Si tiene alguna de estas dudas, es completamente normal. Aquí las respondemos con honestidad.</p>
+
+  <div class="faq">
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Necesito saber de tecnología o de redes sociales para esto?</span>
+        <span class="fq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Para nada. Este programa está diseñado exactamente para quien empieza desde cero. Le enseñamos todo paso a paso, con ejercicios prácticos, y al final de cada sesión usted sale con algo funcionando, no con un manual que leer en casa.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Cuánto tiempo tengo que dedicarle a esto cada semana?</span>
+        <span class="fq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Con 30 a 45 minutos al día es suficiente para mantener activo todo lo que configuremos juntos. La idea es precisamente que el sistema trabaje por usted mientras se dedica a lo que realmente le genera ingresos: atender clientes y vender.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Voy a tener que pagar suscripciones o software caro?</span>
+        <span class="fq-arrow">▾</span>
+      </div>
+      <div class="faq-a">No. Todo lo que configuramos en el punto de partida usa herramientas gratuitas: Google Sheets, WhatsApp Business, Canva (versión gratuita), Meta Business Suite y ChatGPT (versión gratuita). Si en el futuro quiere escalar a versiones de pago, lo evaluamos juntos cuando tenga sentido económico para su negocio.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Qué es exactamente un CRM y para qué me sirve a mí?</span>
+        <span class="fq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Un CRM es simplemente una lista inteligente de sus clientes y proveedores. Piénselo como una libreta, pero que le recuerda sola a quién llamar, qué le dijo la última vez y qué está pendiente. Con eso, ningún cliente potencial se le pierde en el olvido ni en los chats de WhatsApp.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Cuánto tiempo tarda en verse el primer resultado?</span>
+        <span class="fq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Los primeros cambios visibles ocurren desde la primera semana: un perfil profesional activo y mensajes respondidos automáticamente ya generan diferencia. Los resultados en número de clientes o consultas entrantes se empiezan a notar en las primeras 3 a 6 semanas de publicación constante.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>¿Y si ya tengo redes sociales pero están muy desactualizadas?</span>
+        <span class="fq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Perfecto punto de partida. No hay que borrar nada ni empezar desde cero. Lo que tenemos es renovar lo existente: actualizar la información, mejorar el diseño del perfil y activar las herramientas que todavía no están funcionando. Es más rápido de lo que parece.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<div class="cta-strip">
+  <div>
+    <h3>El primer paso no cuesta nada.</h3>
+    <p>Le hacemos un diagnóstico gratuito de 45 minutos para ver exactamente dónde está su negocio hoy y qué necesita primero. Sin compromiso de contratación, sin tecnicismos.</p>
+  </div>
+  <a href="#" class="cta-btn">Quiero mi diagnóstico gratuito</a>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="f-brand">
+    <strong>ProudEducator Pro</strong>
+    <span>Formación · Automatización · Innovación para negocios que crecen</span>
+  </div>
+  <div class="foot-tag">Formación, bienestar e innovación<br>para equipos que venden, atienden y transforman.</div>
+</footer>
+
+</div><!-- /doc -->
+
+<script>
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
